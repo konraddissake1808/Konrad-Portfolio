@@ -7,8 +7,8 @@ function CursorGlow() {
         const elem = document.querySelector('.cursor-glow') as HTMLElement;
 
         document.addEventListener("mousemove", (event) => {
-            let mousex = event.clientX + window.scrollX - 250;
-            let mousey = event.clientY + window.scrollY - 250;
+            let mousex = event.clientX - 250;
+            let mousey = event.clientY - 250;
             if (elem) {
                 elem.style.left = mousex + 'px';
                 elem.style.top = mousey + 'px';

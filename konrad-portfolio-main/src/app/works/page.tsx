@@ -1,5 +1,3 @@
-import React from 'react'
-import Image from 'next/image'
 import weatherAppImage from '../../../public/weather app desktop.png'
 import ProjectComponent from '@/components/projectComponent/ProjectComponent'
 import NextJSSVG from '../../../public/logos/icons8-nextjs.svg'
@@ -46,13 +44,17 @@ function Works() {
             </div>
           </div>   
         </div>
-        <div>
-          <div>
-            <ProjectComponent imageURL={projects[0].imageURL} ProjectLinks={projects[0].ProjectLink} Title={projects[0].Title} projectDescription={projects[0].ProjectDescription} TechStackIcons={projects[0].TechStackIcons}></ProjectComponent>
-          </div>
-          <div>
-            <ProjectComponent imageURL={projects[1].imageURL} ProjectLinks={projects[1].ProjectLink} Title={projects[1].Title} projectDescription={projects[1].ProjectDescription} TechStackIcons={projects[1].TechStackIcons}></ProjectComponent>
-          </div>
+        <div className='flex flex-col gap-24'>
+          {projects.map((project) => (
+            <ProjectComponent
+              key={project.Title}
+              imageURL={project.imageURL}
+              ProjectLinks={project.ProjectLink}
+              Title={project.Title}
+              projectDescription={project.ProjectDescription}
+              TechStackIcons={project.TechStackIcons}
+            />
+          ))}
         </div>
       </div>
     </div>
